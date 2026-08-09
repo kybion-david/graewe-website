@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { JOB_SLUGS, findJobItem, isJobSlug, type JobItem } from "@/lib/jobs";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { notFoundMetadata } from "@/lib/notFoundMetadata";
 
 export async function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -21,10 +22,13 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "jobs" });
   const items = t.raw("items") as JobItem[];
   const item = findJobItem(items, slug);
+  // Mirror the page's own notFound() conditions, so a 404 never emits a
+  // canonical URL or the index page's title.
+  if (!isJobSlug(slug) || !item) return notFoundMetadata(locale);
   const intro = t.raw("intro") as string[];
   return pageMetadata(
-    item?.title ?? t("title"),
-    item?.summary ?? intro[1] ?? t("title"),
+    item.title,
+    item.summary ?? intro[1] ?? t("title"),
     locale,
     `/stellenanzeigen/${slug}`,
   );
