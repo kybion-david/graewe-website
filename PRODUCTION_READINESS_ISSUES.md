@@ -384,10 +384,11 @@ Recorded so nobody re-audits them:
 ---
 
 ### ISSUE-063 — Hero slides are 578 px wide and upscale ~2× on the LCP element
-- **Status:** Open — needs new source assets; not an engineering fix.
+- **Status:** Withdrawn — deferred (2026-08-09). Not a live-parity gap; reopen when higher-res masters exist.
+- **Note:** Re-measured old `graewe.com` slider sources (`/fileadmin/.../Startseite/SliderImages/*.png`) — they are also **578 × 370**, same pixels as `public/images/hero/slide-*.png` (slides 2–5 even match byte-for-byte). Scraping the live site cannot fix sharpness. Shipping with the shared assets; revisit only if GRAEWE provides ~2150 px+ originals (or we deliberately cap the hero display size).
 - **Category:** Content / Image quality
 - **Problem:** All five hero slides are **578 × 370**, but `HeroCarousel` renders them at `sizes="(max-width: 639px) 100vw, 56vw"` — roughly **1075 CSS px** on a 1920 viewport, and double that in device pixels on a high-DPR display. The browser upscales the largest, most prominent image on the homepage. This is also why the hero emits seven `srcset` entries that all collapse to the same 578 px output.
-- **Evidence:** measured 2026-08-01 from the committed files and the live deploy:
+- **Evidence:** measured 2026-08-01 from the committed files and the live deploy; old-site parity re-checked 2026-08-09:
   ```
   578 x 370   188 KB  public/images/hero/slide-1.png
   578 x 370   218 KB  public/images/hero/slide-2.png
@@ -396,6 +397,7 @@ Recorded so nobody re-audits them:
   578 x 370   235 KB  public/images/hero/slide-5.png
 
   /de emits slide-1 at w=384,640,750,828,1080,1200,1920 — all capped to 578 px
+  old SliderImages/*.png — same 578 × 370 (not higher)
   ```
 - **Likely files:** `public/images/hero/slide-*.png`, `src/components/home/HeroCarousel.tsx`
 - **Acceptance criteria:**
