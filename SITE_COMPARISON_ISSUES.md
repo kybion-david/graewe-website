@@ -622,6 +622,47 @@ Old site checked live on graewe.com.
 
 ---
 
+### ISSUE-075 — Mistyped/stale URLs fall through to the unstyled German root 404, not the localized one (completes ISSUE-033)
+
+- **Status:** Open
+- **Category:** SEO / UX / i18n
+- **Problem:** ISSUE-033 removed the SWA `responseOverrides.404` rewrite and added **two** not-found pages. Only one of them is reachable in the case that matters.
+
+  `src/app/[locale]/not-found.tsx` — branded, localized, keeps header/footer/nav — renders only when `notFound()` is called from *inside* the `[locale]` subtree, i.e. for a bad **dynamic slug** under a route that exists (`/en/produkte/rohrextrusion/not-a-product`). That path works correctly.
+
+  Any URL matching **no route at all** — the ordinary 404: mistyped address, stale bookmark, an old `graewe.com` URL from a search result — falls through to `src/app/not-found.tsx`, the last-resort root fallback. That page is hardcoded `<html lang="de">` with inline `system-ui` styles and renders for **every** locale, so an English, French, Russian or Spanish visitor is shown German text.
+
+  This matters specifically at cutover: the TYPO3 site is being replaced, so for months the inbound long tail from search engines and external links will point at URLs that no longer resolve. That traffic lands on this page.
+
+  Confirmed as production behaviour, not a localhost artifact: `staticwebapp.config.json` has `"routes": []` and defines neither `navigationFallback` nor `responseOverrides`, so Azure SWA adds no rewrite of its own. The HTTP status is a correct `404` in both cases — the status is fine, the page is not.
+- **Evidence:** `accb6d2`, `npm run build && npm run start` (standalone, matching CI):
+
+  ```
+  GET /en/nope                                    404
+     <html lang="de">  →  "Seite nicht gefunden"   (German, in the EN locale)
+     no <title>        →  browser tab reads "localhost:3000/en/nope"
+     no <header>, no <footer>, no nav, no language switcher
+     only exit is a "Zur Startseite" link to /  (drops the visitor's locale)
+     8.2 KB, inline system-ui styles — visually unrelated to the site
+
+  GET /en/produkte/rohrextrusion/not-a-product    404
+     branded English "Page not found", header + footer + nav intact   ← correct
+  ```
+
+  Same unstyled German result for `/de/nope`, `/fr/nope`, `/ru/nope`, `/es/nope`.
+- **Secondary defect (same family, fix together):** the *branded* 404 inherits the failed route's metadata, so the not-found page above is titled `Product | GRAEWE GmbH`. A 404 should carry its own title.
+- **Likely files:** `src/app/not-found.tsx`, `src/app/[locale]/not-found.tsx`, `src/proxy.ts`, `src/app/[locale]/layout.tsx`
+- **Acceptance criteria:**
+  - [ ] An unmatched URL under a valid locale prefix renders the **branded, localized** 404 with header, footer and navigation.
+  - [ ] Copy matches the locale in the URL for all five locales; the "back home" link returns to that locale's home, not `/`.
+  - [ ] Every 404 response has its own `<title>` and does not inherit the failed route's metadata.
+  - [ ] HTTP status stays `404` (no soft-404) and `noindex` is retained.
+  - [ ] Root `src/app/not-found.tsx` remains only as a genuine last resort (locale cannot be determined).
+  - [ ] E2E covers an unmatched path per locale, asserting status, rendered language, and presence of site chrome.
+- **Note:** ISSUE-033's acceptance criterion "Dedicated localized 404 page" is only half-delivered — the page exists, but the common 404 never reaches it. Treat this as completing ISSUE-033 rather than as a new regression.
+
+---
+
 ## Suggested work order for parallel agents
 
 | Order | Issue IDs | Rationale |

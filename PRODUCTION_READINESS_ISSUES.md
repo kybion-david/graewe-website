@@ -514,6 +514,44 @@ Recorded so nobody re-audits them:
 
 ---
 
+### ISSUE-074 — Long compound `h1` headings are clipped mid-word at 320 px (two DE product pages, `datenschutz` in DE + RU)
+
+- **Status:** Open
+- **Category:** Bug / Mobile / i18n
+- **Problem:** The page-title `h1` (`text-3xl` = 30 px) is styled with the browser default `overflow-wrap: normal` and `hyphens: manual`, so a single long word can neither wrap nor hyphenate. German compound nouns and one Russian phrase exceed the 304 px content box at a 320 px viewport, and the text paints **outside** its container and past the right edge of the screen, where it is cut off mid-word.
+
+  This is a *clipping* bug, not a scrolling one — worth stating precisely because the two are usually confused. `documentElement.scrollWidth` does exceed `clientWidth`, but the document does **not** scroll horizontally (`window.scrollTo(999, 0)` leaves `scrollX === 0`), so the existing `viewport-overflow` e2e spec's scroll-based assertions would not necessarily catch it. The user-visible symptom is simply that the end of the heading is missing.
+
+  Impact is highest on the two **product detail** pages: they are DE (the default locale), they are the pages customers reach from search, and the clipped word is the product name itself.
+- **Evidence:** measured at `accb6d2` against `npm run build && npm run start` (standalone, matching CI), viewport 320×640, **no** Playwright `isMobile` emulation. Byte-identical figures in Chromium, WebKit and Firefox:
+
+  ```
+  h1.text-3xl md:text-4xl font-bold text-dark mb-2
+  computed: font-size 30px, overflow-wrap normal, hyphens manual
+  viewport clientWidth 320, h1 content box right edge 304
+
+  page                                                  locale  text right  past viewport
+  /produkte/plattenextrusion/laengstrenn-einrichtungen   de        367 px      +47 px
+  /produkte/plattenextrusion/quertrenn-einrichtungen     de        351 px      +31 px
+  /datenschutz                                           ru        335 px      +15 px
+  /datenschutz                                           de        327 px       +7 px
+
+  offending words: "Längstrenneinrichtungen", "Quertrenneinrichtungen",
+                   "Datenschutzerklärung", "конфиденциальности"
+  ```
+
+  Worst case renders as `Plattenextrusion Längstrenneinrichtung` with the trailing `en` cut off at the screen edge. The same four pages are clean at 360 px and above, and clean in `en`/`fr`/`es` at every width. All other 21 top-level routes × 5 locales and all 135 sitemap detail pages are clean at 320 px — this `h1` is the only offender on the site.
+- **Method:** overflow attributed by walking text nodes and comparing `Range.getClientRects()` against `documentElement.clientWidth`, skipping any node inside a `position: fixed` subtree. That last step matters: the closed mobile drawer is `fixed` and sits 272 px off-canvas, so a naive `getBoundingClientRect()` sweep reports it as the culprit on every page. It is not — removing every fixed subtree from the DOM leaves `scrollWidth` unchanged at 327.
+- **Likely files:** the shared page-title heading (`h1.text-3xl md:text-4xl font-bold text-dark mb-2`) used by `src/app/[locale]/datenschutz/page.tsx` and the product detail template; or a global rule in `src/app/globals.css`.
+- **Acceptance criteria:**
+  - [ ] At 320 px, no text node on any route × locale paints past `documentElement.clientWidth`.
+  - [ ] The four pages above render their full heading text at 320 px, in all five locales.
+  - [ ] Fix is applied at the heading/token level, not by shortening the German copy — the next long compound must not reintroduce it.
+  - [ ] Covered by the `mobile-320` Playwright project, asserting on **painted text extent** (`Range.getClientRects()`), not only `scrollWidth`, so a non-scrolling clip still fails.
+- **Note on scope:** `hyphens: auto` alone will not fix this — it needs `lang` to be set correctly per locale (it is, on `<html>`) *and* browser hyphenation dictionaries; `overflow-wrap: break-word` (or `anywhere`) is the reliable primitive. Prefer whichever the design owner accepts, but verify at 320 px in all five locales.
+
+---
+
 ## P2 — Hardening & polish
 
 ### ISSUE-054 — Azure SWA hosting of a `standalone` Next build is unverified end-to-end
