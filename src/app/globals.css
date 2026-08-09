@@ -61,6 +61,11 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: "Helvetica Neue", Arial, "Nimbus Sans L", sans-serif;
   letter-spacing: -0.01em;
+  /* German compound nouns ("Längstrenneinrichtungen") are single unbreakable
+     words that paint past the viewport at 320 px. This only takes effect when a
+     word cannot fit on a line by itself, so headings that already fit are
+     unchanged. */
+  overflow-wrap: break-word;
 }
 
 :focus-visible {
