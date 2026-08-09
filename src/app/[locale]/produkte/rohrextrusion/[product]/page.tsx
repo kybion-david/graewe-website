@@ -9,7 +9,7 @@ import { getProductImages } from "@/lib/productImages";
 import { getProductDetail } from "@/lib/productContent";
 import { locales } from "@/i18n/routing";
 import { pageMetadata, productMetaDescription } from "@/lib/pageMetadata";
-import { buildLocaleAlternates } from "@/lib/seo";
+import { notFoundMetadata } from "@/lib/notFoundMetadata";
 
 const CATEGORY = "rohrextrusion" as const;
 
@@ -31,12 +31,7 @@ export async function generateMetadata({
   const { locale, product } = await params;
   const t = await getTranslations({ locale, namespace: "products" });
   const sub = productCategories[CATEGORY].find((s) => s.slug === product);
-  if (!sub) {
-    return {
-      title: "Product",
-      alternates: buildLocaleAlternates(locale, `/produkte/rohrextrusion/${product}`),
-    };
-  }
+  if (!sub) return notFoundMetadata(locale);
   const title = t(`subcategories.${sub.translationKey}`);
   const detail = getProductDetail(locale, CATEGORY, product);
   const description = detail

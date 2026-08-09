@@ -12,6 +12,7 @@ import {
   type NewsItem,
 } from "@/lib/news";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { notFoundMetadata } from "@/lib/notFoundMetadata";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export async function generateStaticParams() {
@@ -29,12 +30,10 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "news" });
   const items = t.raw("items") as NewsItem[];
   const item = findNewsItem(items, slug);
-  return pageMetadata(
-    item?.title ?? t("title"),
-    item?.excerpt ?? t("metaDescription"),
-    locale,
-    `/aktuelles/${slug}`,
-  );
+  // Mirror the page's own notFound() conditions, so a 404 never emits a
+  // canonical URL or the index page's title.
+  if (!isNewsSlug(slug) || !item) return notFoundMetadata(locale);
+  return pageMetadata(item.title, item.excerpt, locale, `/aktuelles/${slug}`);
 }
 
 function NewsBody({ blocks }: { blocks: NewsBodyBlock[] }) {
