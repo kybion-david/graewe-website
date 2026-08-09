@@ -216,7 +216,13 @@
     "overhaulsTitle": "next revisa y pone a punto todo",
     "overhaulsText": "Todas las máquinas usadas en next se prueban a fondo y se reacondicionan: esa es nuestra garantía para usted y procede de la mejor casa. Detrás de next hay más de 25 años de know-how en extrusión de GRAEWE, el proveedor experimentado de tecnología innovadora de extrusión.",
     "catalogLink": "Catálogo de máquinas usadas",
-    "nextAddress": "next GmbH\nMax-Planck-Str. 1+2\nDE-79395 Neuenburg"
+    "nextAddress": "next GmbH\nMax-Planck-Str. 1+2\nDE-79395 Neuenburg",
+    "galleryAlts": [
+      "Máquina de extrusión usada 1",
+      "Máquina de extrusión usada 2",
+      "Máquina de extrusión usada 3",
+      "Máquina de extrusión usada 4"
+    ]
   },
   "calculator": {
     "title": "Calculadora de productos",
@@ -279,7 +285,8 @@
     "mapAttribution": "Datos del mapa © colaboradores de OpenStreetMap",
     "openOsm": "Abrir en OpenStreetMap",
     "openGoogle": "Abrir en Google Maps",
-    "metaDescription": "Contacte con GRAEWE GmbH en Neuenburg am Rhein – consultas sobre máquinas de extrusión, servicio y piezas de recambio."
+    "metaDescription": "Contacte con GRAEWE GmbH en Neuenburg am Rhein – consultas sobre máquinas de extrusión, servicio y piezas de recambio.",
+    "faxLabel": "Fax:"
   },
   "team": {
     "title": "Equipo",
@@ -726,7 +733,8 @@
     "previousImage": "Imagen anterior",
     "nextImage": "Imagen siguiente",
     "gallery": "Galería",
-    "lightboxAria": "Galería de imágenes"
+    "lightboxAria": "Galería de imágenes",
+    "noscript": "Active JavaScript para utilizar este sitio web por completo. ¡Gracias!"
   },
   "notFound": {
     "title": "Página no encontrada",

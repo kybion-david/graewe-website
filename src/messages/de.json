@@ -216,7 +216,13 @@
     "overhaulsTitle": "NEXT überholt alles",
     "overhaulsText": "Alle Gebrauchtmaschinen bei next sind auf Herz und Nieren geprüft und generalüberholt - das ist unsere Garantie für Sie und kommt aus bestem Hause übrigens, hinter next stehen über 25 Jahre Extrusions-Know-How von GRAEWE, dem erfahrenen Anbieter innovativer Extrusionstechnik.",
     "catalogLink": "Gebrauchtmaschinen-Katalog",
-    "nextAddress": "next GmbH\nMax-Planck-Str. 1+2\nDE-79395 Neuenburg"
+    "nextAddress": "next GmbH\nMax-Planck-Str. 1+2\nDE-79395 Neuenburg",
+    "galleryAlts": [
+      "Gebrauchte Extrusionsmaschine 1",
+      "Gebrauchte Extrusionsmaschine 2",
+      "Gebrauchte Extrusionsmaschine 3",
+      "Gebrauchte Extrusionsmaschine 4"
+    ]
   },
   "calculator": {
     "title": "Produktrechner",
@@ -279,7 +285,8 @@
     "mapAttribution": "Kartendaten © OpenStreetMap-Mitwirkende",
     "openOsm": "Auf OpenStreetMap öffnen",
     "openGoogle": "In Google Maps öffnen",
-    "metaDescription": "Kontaktieren Sie GRAEWE GmbH in Neuenburg am Rhein – Anfragen zu Extrusionsmaschinen, Service und Ersatzteilen."
+    "metaDescription": "Kontaktieren Sie GRAEWE GmbH in Neuenburg am Rhein – Anfragen zu Extrusionsmaschinen, Service und Ersatzteilen.",
+    "faxLabel": "Fax:"
   },
   "team": {
     "title": "Team",
@@ -721,7 +728,8 @@
     "previousImage": "Vorheriges Bild",
     "nextImage": "Nächstes Bild",
     "gallery": "Galerie",
-    "lightboxAria": "Bildergalerie"
+    "lightboxAria": "Bildergalerie",
+    "noscript": "Bitte aktivieren Sie JavaScript, um diese Webseite vollständig nutzen zu können. Vielen Dank!"
   },
   "notFound": {
     "title": "Seite nicht gefunden",

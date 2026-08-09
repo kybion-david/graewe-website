@@ -96,6 +96,11 @@ export default async function LocaleLayout({
           <main id="main-content" className="flex-1">{children}</main>
           <Footer />
         </NextIntlClientProvider>
+        <noscript>
+          <p className="bg-grey-100 text-text-muted text-center text-sm px-4 py-3 border-t border-grey-200">
+            {t("noscript")}
+          </p>
+        </noscript>
         <Analytics />
       </body>
     </html>

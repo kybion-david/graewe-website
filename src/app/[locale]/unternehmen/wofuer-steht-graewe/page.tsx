@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export async function generateMetadata({
   params,
@@ -26,6 +27,7 @@ export default async function WhatDoesGraeweStandForPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "company" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
 
   const galleryImages = [
     "/images/company/gallery/factory-5.jpg",
@@ -41,9 +43,12 @@ export default async function WhatDoesGraeweStandForPage({
   return (
     <div className="py-16 lg:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-accent font-bold text-sm tracking-wide uppercase mb-3">
-          {t("whatDoesGraeweStandFor.breadcrumb")}
-        </p>
+        <Breadcrumb
+          items={[
+            { label: tNav("company"), href: "/unternehmen/wer-ist-graewe" },
+            { label: t("whatDoesGraeweStandFor.breadcrumb") },
+          ]}
+        />
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-dark mb-2">
           {t("whatDoesGraeweStandFor.title")}
         </h1>

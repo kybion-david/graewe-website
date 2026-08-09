@@ -2,7 +2,6 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Link } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import {
   NEWS_SLUGS,
@@ -13,6 +12,7 @@ import {
   type NewsItem,
 } from "@/lib/news";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export async function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -76,6 +76,7 @@ export default async function NewsArticlePage({
   }
 
   const t = await getTranslations({ locale, namespace: "news" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
   const items = t.raw("items") as NewsItem[];
   const item = findNewsItem(items, slug);
 
@@ -89,15 +90,12 @@ export default async function NewsArticlePage({
   return (
     <div className="py-16 lg:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/aktuelles"
-          className="inline-flex items-center gap-1.5 text-sm text-text-muted hover:text-dark transition-colors mb-6"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          {t("backToList")}
-        </Link>
+        <Breadcrumb
+          items={[
+            { label: tNav("news"), href: "/aktuelles" },
+            { label: item.title },
+          ]}
+        />
 
         <article>
           <h1 className="text-3xl md:text-4xl font-bold text-dark mb-2">

@@ -216,7 +216,13 @@
     "overhaulsTitle": "next révise et remet à neuf l’ensemble",
     "overhaulsText": "Toutes les machines d’occasion chez next sont minutieusement contrôlées et remises à neuf — c’est notre garantie envers vous, et elle vient de la meilleure maison. Derrière next, plus de 25 ans de savoir-faire en extrusion de GRAEWE, le fournisseur expérimenté de technologies d’extrusion innovantes.",
     "catalogLink": "Catalogue machines d’occasion",
-    "nextAddress": "next GmbH\nMax-Planck-Str. 1+2\nDE-79395 Neuenburg"
+    "nextAddress": "next GmbH\nMax-Planck-Str. 1+2\nDE-79395 Neuenburg",
+    "galleryAlts": [
+      "Machine d’extrusion d’occasion 1",
+      "Machine d’extrusion d’occasion 2",
+      "Machine d’extrusion d’occasion 3",
+      "Machine d’extrusion d’occasion 4"
+    ]
   },
   "calculator": {
     "title": "Calculateur produit",
@@ -279,7 +285,8 @@
     "mapAttribution": "Données cartographiques © contributeurs OpenStreetMap",
     "openOsm": "Ouvrir dans OpenStreetMap",
     "openGoogle": "Ouvrir dans Google Maps",
-    "metaDescription": "Contactez GRAEWE GmbH à Neuenburg am Rhein – demandes concernant machines d'extrusion, service et pièces détachées."
+    "metaDescription": "Contactez GRAEWE GmbH à Neuenburg am Rhein – demandes concernant machines d'extrusion, service et pièces détachées.",
+    "faxLabel": "Fax :"
   },
   "team": {
     "title": "Équipe",
@@ -726,7 +733,8 @@
     "previousImage": "Image précédente",
     "nextImage": "Image suivante",
     "gallery": "Galerie",
-    "lightboxAria": "Galerie d’images"
+    "lightboxAria": "Galerie d’images",
+    "noscript": "Veuillez activer JavaScript pour utiliser pleinement ce site. Merci !"
   },
   "notFound": {
     "title": "Page introuvable",
