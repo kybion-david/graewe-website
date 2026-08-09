@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProductSidebar } from "@/components/layout/ProductSidebar";
 import { ProductDetailContent } from "@/components/products/ProductDetailContent";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { productCategories } from "@/lib/products";
 import { getProductImages } from "@/lib/productImages";
 import { getProductDetail } from "@/lib/productContent";
@@ -52,12 +53,14 @@ export default async function PipeExtrusionProductPage({
   const { locale, product } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "products" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
 
   const sub = productCategories[CATEGORY].find((s) => s.slug === product);
   if (!sub) notFound();
 
   const detail = getProductDetail(locale, CATEGORY, product);
   const images = getProductImages(CATEGORY, product);
+  const productLabel = detail?.title ?? t(`subcategories.${sub.translationKey}`);
 
   return (
     <div className="py-12 lg:py-16">
@@ -65,6 +68,13 @@ export default async function PipeExtrusionProductPage({
         <div className="flex flex-col lg:flex-row gap-10">
           <ProductSidebar />
           <div className="flex-1">
+            <Breadcrumb
+              items={[
+                { label: tNav("products"), href: "/produkte" },
+                { label: tNav("pipeExtrusion"), href: "/produkte/rohrextrusion" },
+                { label: productLabel },
+              ]}
+            />
             {detail ? (
               <ProductDetailContent
                 detail={detail}

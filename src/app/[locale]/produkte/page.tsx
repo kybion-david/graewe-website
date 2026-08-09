@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { ProductSidebar } from "@/components/layout/ProductSidebar";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import {
   productCategories,
   categoryTranslationKeys,
@@ -49,6 +50,7 @@ export default async function ProductsOverviewPage({
         <div className="flex flex-col lg:flex-row gap-10">
           <ProductSidebar />
           <div className="flex-1">
+            <Breadcrumb items={[{ label: tNav("products") }]} />
             <h1 className="text-3xl md:text-4xl font-bold text-dark mb-2">
               {t("overview.title")}
             </h1>

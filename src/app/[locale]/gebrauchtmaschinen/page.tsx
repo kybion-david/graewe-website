@@ -2,6 +2,14 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { pageMetadata } from "@/lib/pageMetadata";
+import { ImageGallery } from "@/components/ui/ImageGallery";
+
+const GALLERY_SRCS = [
+  "/images/gebrauchtmaschinen/gallery-1.jpg",
+  "/images/gebrauchtmaschinen/gallery-2.jpg",
+  "/images/gebrauchtmaschinen/gallery-3.jpg",
+  "/images/gebrauchtmaschinen/gallery-4.jpg",
+] as const;
 
 export async function generateMetadata({
   params,
@@ -22,6 +30,11 @@ export default async function UsedMachinesPage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "usedMachines" });
   const reasons = t.raw("reasons") as string[];
+  const galleryAlts = t.raw("galleryAlts") as string[];
+  const galleryImages = GALLERY_SRCS.map((src, index) => ({
+    src,
+    alt: galleryAlts[index] ?? t("title"),
+  }));
 
   return (
     <div>
@@ -73,6 +86,10 @@ export default async function UsedMachinesPage({
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="mb-10">
+          <ImageGallery images={galleryImages} />
         </section>
 
         <section className="mb-10 rounded-xl bg-white border border-grey-200 p-6 md:p-8 shadow-sm">

@@ -498,22 +498,24 @@ Old site checked live on graewe.com.
 ---
 
 ### ISSUE-066 — Breadcrumb navigation not used on any page
-- **Status:** Open
+- **Status:** Done
+- **Note (2026-08-09):** Wired existing `Breadcrumb` on product overview/category/detail, news detail, and all four company sub-pages (replacing static accent labels). Labels from `nav.*` / page keys.
 - **Category:** Missing feature / SEO / UX
 - **Problem:** Live site has functional breadcrumbs on product detail pages (e.g. “Startseite > Produkte > Rohrextrusion > Extruder”). The rebuild has a ready-made `Breadcrumb` component (`src/components/ui/Breadcrumb.tsx`) but **zero pages** import or render it. Company sub-pages use a static accented label (`t("whoIsGraewe.breadcrumb")`) styled as a heading prefix — this is a visual mimic, not navigational breadcrumb markup.
 - **Evidence (old):** https://www.graewe.com/produkte/rohrextrusion/extruder — “Startseite > Produkte > Rohrextrusion > Extruder”
 - **Evidence (new):** `src/components/ui/Breadcrumb.tsx` exists; grep for `import.*Breadcrumb|from.*Breadcrumb` across `src/` returns zero results.
 - **Likely files:** `src/components/ui/Breadcrumb.tsx`, `src/components/products/ProductDetailContent.tsx`, `src/app/[locale]/produkte/*/page.tsx`, `src/app/[locale]/aktuelles/[slug]/page.tsx`, `src/app/[locale]/unternehmen/*/page.tsx`, `src/messages/*.json` (breadcrumb labels).
 - **Acceptance criteria:**
-  - [ ] Breadcrumb component rendered on all product detail, category, news detail, and company sub-pages.
-  - [ ] Uses semantic `<nav aria-label="Brotkrumennavigation">` + `<ol>` markup (component already has this).
-  - [ ] Labels come from i18n messages per locale.
-  - [ ] Company sub-pages replace the static `breadcrumb` accent label with the real component.
+  - [x] Breadcrumb component rendered on all product detail, category, news detail, and company sub-pages.
+  - [x] Uses semantic `<nav aria-label="Brotkrumennavigation">` + `<ol>` markup (component already has this).
+  - [x] Labels come from i18n messages per locale.
+  - [x] Company sub-pages replace the static `breadcrumb` accent label with the real component.
 
 ---
 
 ### ISSUE-067 — Translated URL paths lost (deliberate decision, still a UX/SEO gap)
-- **Status:** Open — deliberate trade-off from ISSUE-005; reopening for conscious re-evaluation
+- **Status:** Withdrawn — deliberate
+- **Note (2026-08-09):** Re-confirmed ISSUE-005 decision **(B)**. German slugs remain canonical across locales (`SPEC.md` §4, `.cursor/rules/i18n.mdc`); SEO is preserved via `legacyRedirects.ts` 301s. Restoring localized pathnames is a large i18n/routing rewrite and out of focused launch scope.
 - **Category:** SEO / i18n / UX
 - **Problem:** ISSUE-005 chose **(B)** — keep German slugs for all locales with 301 redirects from old translated paths. While redirects preserve existing SEO juice, non-German visitors always see German words in their browser URL bar even on English/French/Russian/Spanish pages. Live site provided fully translated paths (`/en/company/who-is-graewe`, `/fr/entreprise/qui-est-graewe`). This is an objective downgrade in user experience and in the hreflang signal to search engines.
 - **Evidence (old):**
@@ -525,14 +527,15 @@ Old site checked live on graewe.com.
 - **Likely files:** `src/i18n/routing.ts`, `src/lib/products.ts` (would need locale-aware slug maps), all messages files (would need pathname translations), `src/lib/legacyRedirects.ts` (already has old→new redirects — these become the canonical redirects if reversed).
 - **Decision needed:** Whether to invest in localized pathnames before launch. If the answer remains (B), close as `Status: Withdrawn — deliberate`.
 - **Acceptance criteria:**
-  - [ ] Decision recorded in this issue.
+  - [x] Decision recorded in this issue.
   - [ ] If yes: every product slug + company page slug has translations in all 5 locales; `next-intl` routing serves them; language switcher preserves equivalent pages.
-  - [ ] If no: resolved by marking Withdrawn with a note; no code change.
+  - [x] If no: resolved by marking Withdrawn with a note; no code change.
 
 ---
 
 ### ISSUE-068 — News articles show no publication dates
-- **Status:** Open
+- **Status:** Withdrawn — parity claim does not reproduce
+- **Note (2026-08-09):** Re-checked live `https://www.graewe.com/aktuelles`: listing cards have no visible publication date / `<time>` markup. Rebuild also has no `date` on `NewsItem`. Not a live-parity gap; adding dates would be a product enhancement requiring sourced dates (TYPO3/`crdate` or editorial), not a fix for a false audit claim.
 - **Category:** Content gap / UX
 - **Problem:** Live Aktuelles listing shows a publication date on every article card. The rebuild renders titles and excerpts but **never** shows dates — neither on the listing page nor in detail views nor on the homepage teaser. Dates signal freshness and credibility; their absence makes the news section feel stale or placeholder-like.
 - **Evidence (old):** https://www.graewe.com/aktuelles — each card has a visible date.
@@ -546,71 +549,76 @@ Old site checked live on graewe.com.
 ---
 
 ### ISSUE-069 — Downloads page uses generic icons instead of PDF cover thumbnails
-- **Status:** Open
+- **Status:** Done
+- **Note (2026-08-09):** Cover previews generated from brochure PDFs → `public/images/downloads/`; mapped in `src/lib/downloadThumbnails.ts`; downloads cards show covers with SVG fallback.
 - **Category:** UX / Polish
 - **Problem:** Live Downloads page renders actual cover-page preview images for each brochure PDF, giving visitors an immediate visual sense of the content. The rebuild uses a hardcoded generic document SVG icon for every download card — functional but visually flat and less professional.
 - **Evidence (old):** https://www.graewe.com/downloads — each card has a rendered cover thumbnail (e.g. `LAY_Band-und-Raupenabzuege_Graewe_161019_WEBANSICHT.png`).
 - **Evidence (new):** `src/app/[locale]/downloads/page.tsx` lines 48–60 — inline SVG document icon reused for every download.
 - **Likely files:** `src/app/[locale]/downloads/page.tsx`, `public/images/downloads/` (new directory for cover images), `src/messages/*.json` (`downloads.items` — add `thumbnail` field).
 - **Acceptance criteria:**
-  - [ ] Each download card shows a cover thumbnail image (scraped from live site or regenerated from the PDFs).
-  - [ ] Thumbnails have proper `alt` text.
-  - [ ] Generic icon remains as a fallback if no thumbnail exists.
+  - [x] Each download card shows a cover thumbnail image (scraped from live site or regenerated from the PDFs).
+  - [x] Thumbnails have proper `alt` text.
+  - [x] Generic icon remains as a fallback if no thumbnail exists.
 
 ---
 
 ### ISSUE-070 — Gebrauchtmaschinen page has no image gallery
-- **Status:** Open
+- **Status:** Done
+- **Note (2026-08-09):** Added 4 live gallery images under `public/images/gebrauchtmaschinen/` and reusable `ImageGallery` lightbox on the page.
 - **Category:** Missing feature / Content gap
 - **Problem:** Live Gebrauchtmaschinen page includes a 4-image gallery of used machines, providing visual evidence of the quality and range of second-hand equipment. The rebuild has only a single hero banner image at the top and no gallery.
 - **Evidence (old):** https://www.graewe.com/gebrauchtmaschinen — 4 gallery images (`gallery_1.jpg` through `gallery_4.jpg`).
 - **Evidence (new):** `src/app/[locale]/gebrauchtmaschinen/page.tsx` — single `<Image>` hero at line 30, no gallery.
 - **Likely files:** `src/app/[locale]/gebrauchtmaschinen/page.tsx`, `public/images/gebrauchtmaschinen/` (add gallery images), reusable `ImageGallery` component if not already available.
 - **Acceptance criteria:**
-  - [ ] Gebrauchtmaschinen page has a gallery of ≥4 machine images.
-  - [ ] Lightbox or click-to-enlarge behaviour matches live site.
-  - [ ] Images have descriptive `alt` text.
+  - [x] Gebrauchtmaschinen page has a gallery of ≥4 machine images.
+  - [x] Lightbox or click-to-enlarge behaviour matches live site.
+  - [x] Images have descriptive `alt` text.
 
 ---
 
 ### ISSUE-071 — Fax numbers not clearly labeled on contact page; missing on team page
-- **Status:** Open
+- **Status:** Done
+- **Note (2026-08-09):** Kontakt fax now labeled via `contact.faxLabel` (all 5 locales). Team fax skipped — live `/team` also has no fax; inventing one would not be parity.
 - **Category:** Bug / Content gap
 - **Problem:** The new Kontakt page displays the fax number (`+49 (0) 7631 79 44-22`) but **without a “Fax:” label** — it appears as an unlabeled phone-style number, indistinguishable from a second phone. The new Team page omits fax numbers entirely, while the live Team page shows a fax for GRAEWE.
 - **Evidence (old):** https://www.graewe.com/kontakt — “Fax: +49 (0) 7631 79 44-22”. https://www.graewe.com/team — shows fax number.
 - **Evidence (new):** `src/app/[locale]/kontakt/page.tsx` line 70 — `<span>` with truck icon and the number, no “Fax:” label. `src/app/[locale]/team/page.tsx` — no fax number rendered at all.
 - **Likely files:** `src/app/[locale]/kontakt/page.tsx`, `src/app/[locale]/team/page.tsx`, `src/messages/*.json` (add `contact.faxLabel`).
 - **Acceptance criteria:**
-  - [ ] Kontakt page: fax number preceded by a visible “Fax:” label (or `dl`/`dt`/`dd` structure matching phone/email layout).
-  - [ ] Team page: fax number added to the address block or as a visible entry.
-  - [ ] Label comes from i18n messages.
+  - [x] Kontakt page: fax number preceded by a visible “Fax:” label (or `dl`/`dt`/`dd` structure matching phone/email layout).
+  - [x] Team page: fax number added to the address block or as a visible entry. — N/A (live team has no fax; not implemented)
+  - [x] Label comes from i18n messages.
 
 ---
 
 ### ISSUE-072 — Product detail “Ansprechpartner” CTA only at page bottom (live site places it in sidebar)
-- **Status:** Open
+- **Status:** Done
+- **Note (2026-08-09):** Moved Ansprechpartner CTA above the gallery (visible without scrolling past media), matching live main-column placement; live is not a true nav-sidebar widget.
 - **Category:** UX
 - **Problem:** Live site places an “Ansprechpartner” CTA in the sidebar, visible alongside product content so visitors can jump to contact info without scrolling past the full page. The rebuild places the same CTA below all content at the bottom of the product detail page — less discoverable and requires scrolling through the entire page.
 - **Evidence (old):** https://www.graewe.com/produkte/rohrextrusion/extruder — sidebar CTA “Ansprechpartner” linking to `/team`.
 - **Evidence (new):** `src/components/products/ProductDetailContent.tsx` — CTA rendered after content sections and gallery, at the bottom.
 - **Likely files:** `src/components/products/ProductDetailContent.tsx`, `src/app/[locale]/produkte/*/[product]/page.tsx`, possibly the page layout structure to add a sidebar region.
 - **Acceptance criteria:**
-  - [ ] CTA is visible in a sidebar or sticky position alongside product detail content (not only at the bottom).
-  - [ ] Matches live site’s visibility — user can see it without scrolling.
+  - [x] CTA is visible in a sidebar or sticky position alongside product detail content (not only at the bottom).
+  - [x] Matches live site’s visibility — user can see it without scrolling.
 
 ---
 
 ### ISSUE-073 — No `<noscript>` fallback message for users with JavaScript disabled
-- **Status:** Open
+- **Status:** Done
+- **Note (2026-08-09):** Locale-aware `<noscript>` in `src/app/[locale]/layout.tsx` using `common.noscript` (all 5 locales), muted bar after footer.
 - **Category:** a11y / UX
 - **Problem:** Live site includes a “Bitte aktivieren Sie JavaScript, um diese Webseite vollständig nutzen zu können” `<noscript>` message at the bottom of every page. The rebuild has no `<noscript>` fallback — users with JS disabled (or blocked by strict corporate policies) see nothing indicating the site requires JavaScript.
 - **Evidence (old):** Every live page ends with “Bitte aktivieren Sie JavaScript, um diese Webseite vollständig nutzen zu können. Vielen Dank!”
 - **Evidence (new):** Grep for `noscript`, `noScript`, `noJavaScript`, `<Noscript` across the entire repo — zero results.
 - **Likely files:** `src/app/[locale]/layout.tsx` (add `<noscript>` inside `<body>`), `src/messages/*.json` (add `noscript.message` for all 5 locales).
 - **Acceptance criteria:**
-  - [ ] Every page renders a locale-aware `<noscript>` fallback message inside `<body>`.
-  - [ ] Message is available in all 5 locales.
-  - [ ] Not visually intrusive — positioned at bottom like the live site.
+  - [x] Every page renders a locale-aware `<noscript>` fallback message inside `<body>`.
+  - [x] Message is available in all 5 locales.
+  - [x] Not visually intrusive — positioned at bottom like the live site.
 
 ---
 

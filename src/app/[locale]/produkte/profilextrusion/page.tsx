@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { ProductSidebar } from "@/components/layout/ProductSidebar";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata({
@@ -26,6 +27,7 @@ export default async function ProfileExtrusionPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "products" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
   const usedAsList = t.raw("profileExtrusion.usedAsList") as string[];
   const applicationsList = t.raw("profileExtrusion.applicationsList") as string[];
 
@@ -35,6 +37,12 @@ export default async function ProfileExtrusionPage({
         <div className="flex flex-col lg:flex-row gap-10">
           <ProductSidebar />
           <div className="flex-1">
+            <Breadcrumb
+              items={[
+                { label: tNav("products"), href: "/produkte" },
+                { label: tNav("profileExtrusion") },
+              ]}
+            />
             <h1 className="text-3xl md:text-4xl font-bold text-dark mb-2">
               {t("profileExtrusion.title")}
             </h1>

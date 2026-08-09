@@ -130,6 +130,8 @@ public/images/        # Static assets by section
 | Global error boundary copy | `src/app/globalErrorCopy.ts` — **inlined**, mirrors `error.*` (see exception below) |
 | `next/image` widths | `src/lib/imageConfig.ts` → `IMAGE_DEVICE_SIZES`, consumed by `next.config.ts` |
 | Analytics gating | `src/lib/analytics.ts` → `getUmamiConfig()`, rendered by `src/components/analytics/Analytics.tsx` |
+| Download PDF cover thumbs | `src/lib/downloadThumbnails.ts` + `public/images/downloads/` |
+| Gebrauchtmaschinen gallery | `public/images/gebrauchtmaschinen/gallery-{1..4}.jpg` (from live graewe.com) |
 
 Do **not** hardcode user-facing strings in components. Add keys to **all five** locale files.
 
@@ -162,7 +164,8 @@ From `globals.css` / Tailwind theme:
 - Muted text on light surfaces: `text-text-muted` (or `text-grey-500`) — never `text-grey-400` (fails AA on white)
 - Muted text on dark surfaces (`bg-bg-footer`): `text-grey-400` — never `text-grey-500` (fails AA on footer)
 - Surfaces: `bg-grey-100`, `bg-bg-hero`, `bg-bg-footer`
-- Reuse `src/components/ui/*` (`Button`, `Card`, `SectionHeader`, …) before creating one-offs
+- Reuse `src/components/ui/*` (`Button`, `Card`, `SectionHeader`, `Breadcrumb`, `ImageGallery`, …) before creating one-offs
+- Product / company / news detail pages render `Breadcrumb` (Home is always the first crumb)
 
 ## 6. Quality bar
 

@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { ProductSidebar } from "@/components/layout/ProductSidebar";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata({
@@ -21,6 +22,7 @@ export default async function PipeExtrusionPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "products" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
   const examplesList = t.raw("pipeExtrusion.examplesList") as string[];
 
   return (
@@ -29,6 +31,12 @@ export default async function PipeExtrusionPage({
         <div className="flex flex-col lg:flex-row gap-10">
           <ProductSidebar />
           <div className="flex-1">
+            <Breadcrumb
+              items={[
+                { label: tNav("products"), href: "/produkte" },
+                { label: tNav("pipeExtrusion") },
+              ]}
+            />
             <h1 className="text-3xl md:text-4xl font-bold text-dark mb-2">
               {t("pipeExtrusion.title")}
             </h1>
